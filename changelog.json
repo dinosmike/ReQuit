@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-10",
+      "ru": [
+        "Небольшие улучшения и исправления"
+      ],
+      "en": [
+        "Minor improvements and fixes"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-11-16",
       "ru": [

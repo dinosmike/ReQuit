@@ -18,10 +18,14 @@ public static class ReUpdateConfig
     public static string AssetName { get; set; } = "";
 
     /// <summary>
-    /// Копия exe в релизе только для автообновления, например «ReFlow-update.exe». Её счётчик скачиваний на GitHub
-    /// показывает, сколько программ обновилось. Если такого файла в релизе нет — качается <see cref="AssetName"/>.
+    /// Счётчик автообновлений: общий репозиторий «stats», в нём релиз «updates» с крошечным файлом-меткой
+    /// на каждую программу (<c>{Repo}.txt</c>). После удачного обновления программа скачивает свою метку,
+    /// и счётчик скачиваний метки на GitHub = сколько раз программа обновилась сама. В релизах программы только её exe.
     /// </summary>
-    public static string UpdateAssetName => Path.GetFileNameWithoutExtension(AssetName) + "-update" + Path.GetExtension(AssetName);
+    public static string StatsRepo { get; set; } = "stats";
+    public static string StatsTag { get; set; } = "updates";
+    public static string UpdateMarkName => Repo + ".txt";
+    public static string UpdateMarkUrl => $"https://github.com/{Owner}/{StatsRepo}/releases/download/{StatsTag}/{UpdateMarkName}";
 
     /// <summary>Папка настроек в %LocalAppData% — там модуль хранит «что уже видели».</summary>
     public static string AppDataFolderName { get; set; } = "";

@@ -56,17 +56,13 @@ public static class Updater
             if (latest == null || latest <= ReUpdateConfig.CurrentVersion)
                 return;
 
-            // Сначала отдельный файл для обновлений (его счётчик скачиваний = число обновлений), иначе обычный exe.
-            string? url = null, fallbackUrl = null;
+            string? url = null;
             foreach (var asset in doc.RootElement.GetProperty("assets").EnumerateArray())
             {
                 var name = asset.GetProperty("name").GetString();
-                if (string.Equals(name, ReUpdateConfig.UpdateAssetName, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(name, ReUpdateConfig.AssetName, StringComparison.OrdinalIgnoreCase))
                     url = asset.GetProperty("browser_download_url").GetString();
-                else if (string.Equals(name, ReUpdateConfig.AssetName, StringComparison.OrdinalIgnoreCase))
-                    fallbackUrl = asset.GetProperty("browser_download_url").GetString();
             }
-            url ??= fallbackUrl;
             if (url == null)
                 return;
 
@@ -94,6 +90,9 @@ public static class Updater
                 File.Move(oldPath, exe);
                 throw;
             }
+
+            // Обновились: +1 к счётчику автообновлений (скачать свою метку из репозитория stats).
+            try { await http.GetByteArrayAsync(ReUpdateConfig.UpdateMarkUrl); } catch { /* не посчитается — не страшно */ }
         }
         catch
         {
